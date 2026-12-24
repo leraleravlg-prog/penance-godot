@@ -36,14 +36,17 @@ func _btn(what: String, pos: Vector2, r: float) -> void:
 
 func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
-		if e.pressed and e.position.x < 170.0:
-			drag = e.index
-			origin = e.position
-		elif not e.pressed and e.index == drag:
+		var t := e as InputEventScreenTouch
+		if t.pressed and t.position.x < 170.0:
+			drag = t.index
+			origin = t.position
+		elif not t.pressed and t.index == drag:
 			drag = -1
 			Touch.set_axis(0.0)
 			knob.position = Vector2(19, 19)
-	elif e is InputEventScreenDrag and e.index == drag:
-		var d := (e.position.x - origin.x) / 30.0
-		Touch.set_axis(d)
-		knob.position = Vector2(19 + clampf(d, -1.0, 1.0) * 15.0, 19)
+	elif e is InputEventScreenDrag:
+		var m := e as InputEventScreenDrag
+		if m.index == drag:
+			var d: float = (m.position.x - origin.x) / 30.0
+			Touch.set_axis(d)
+			knob.position = Vector2(19 + clampf(d, -1.0, 1.0) * 15.0, 19)
