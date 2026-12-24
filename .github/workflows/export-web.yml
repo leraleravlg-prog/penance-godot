@@ -13,6 +13,10 @@ jobs:
     container: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
+        - name: templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ || true
       - run: mkdir -p build/web && godot --headless --export-release "Web" build/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
